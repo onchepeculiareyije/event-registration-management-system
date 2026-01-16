@@ -1,0 +1,11 @@
+.auth-container {
+    margin-top: 80px;
+}
+
+.card {
+    border-radius: 10px;
+}
+
+.card h4 {
+    font-weight: 600;
+}
