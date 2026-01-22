@@ -6,8 +6,8 @@ include('../config/database.php');
 $event_id = $_GET['event'] ?? 0;
 
 // Fetch event name
-$stmt = $pdo->prepare("SELECT name FROM events WHERE id = ? AND host_id = ?");
-$stmt->execute([$event_id, $_SESSION['host_id']]);
+$stmt = $pdo->prepare("SELECT event_name FROM events WHERE id = ? AND host_id = ?");
+$stmt->execute([$event_name, $_SESSION['host_id']]);
 $event = $stmt->fetch();
 
 if(!$event){
@@ -15,13 +15,13 @@ if(!$event){
 }
 
 // Fetch registrants
-$stmt = $pdo->prepare("SELECT * FROM registrants WHERE event_id = ? ORDER BY created_at DESC");
+$stmt = $pdo->prepare("SELECT * FROM registrations WHERE event_id = ? ORDER BY created_at DESC");
 $stmt->execute([$event_id]);
-$registrants = $stmt->fetchAll();
+$registrations = $stmt->fetchAll();
 ?>
 
 <div class="container mt-4">
-    <h3 class="mb-4">Registration for <?= htmlspecialchars($event['event_name']) ?></h3>
+    <h3 class="mb-4">Registration for <?= htmlspecialchars($event['event_id']) ?></h3>
 
     <table class="table table-bordered table-hover">
         <thead class="table-dark">
@@ -36,8 +36,8 @@ $registrants = $stmt->fetchAll();
             </tr>
         </thead>
         <tbody>
-            <?php if($registrants): ?>
-                <?php foreach($registrants as $index => $reg): ?>
+            <?php if($registrations): ?>
+                <?php foreach($registrations as $index => $reg): ?>
                     <tr>
                         <td><?= $index + 1 ?></td>
                         <td><?= htmlspecialchars($reg['full_name']) ?></td>

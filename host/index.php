@@ -102,7 +102,7 @@ $recent_events = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <?php if (!empty($recent_events)): ?>
                             <?php foreach ($recent_events as $event): ?>
                                 <tr>
-                                    <td><?= htmlspecialchars($event['full_name']); ?></td>
+                                    <td><?= htmlspecialchars($event['event_name']); ?></td>
                                     <td><?= htmlspecialchars($event['event_date']); ?></td>
                                     <td>
                                         <?php if ($event['reg_end'] >= date('Y-m-d')): ?>

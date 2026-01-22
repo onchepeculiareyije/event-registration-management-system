@@ -1,8 +1,8 @@
 <?php
 require_once('../includes/auth_check.php');
-
-include('../includes/header.php');
 include('../config/database.php');
+include('../includes/header.php');
+
 
 $event_id = $_GET['id'] ?? 0;
 
